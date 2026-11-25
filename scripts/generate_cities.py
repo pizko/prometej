@@ -12,8 +12,8 @@ SERVICES_PATH = ROOT / "data" / "services.json"
 CITIES_DIR = ROOT / "cities"
 BASE_URL = "https://prometej01.ru"
 DEFAULT_OG_IMAGE = f"{BASE_URL}/assets/images/fire.jpg"
-PHONE = "+7 (929) 676-00-98"
-PHONE_HREF = "+79296760098"
+PHONE = "+7 999 190 08 12"
+PHONE_HREF = "+79991900812"
 
 
 def load_json(path: Path) -> list[dict]:
