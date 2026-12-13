@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 session_start();
+$captchaKey = ($_GET['form'] ?? '') === 'dialog' ? 'prometej_captcha_dialog' : 'prometej_captcha';
 
 $chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 $code = '';
@@ -9,7 +10,7 @@ for ($i = 0; $i < 5; $i++) {
     $code .= $chars[random_int(0, strlen($chars) - 1)];
 }
 
-$_SESSION['prometej_captcha'] = $code;
+$_SESSION[$captchaKey] = $code;
 
 header('Content-Type: image/svg+xml; charset=UTF-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');

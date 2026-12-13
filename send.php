@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 session_start();
-mb_internal_encoding('UTF-8');
+$captchaKey = ($_POST['captcha_form'] ?? '') === 'dialog' ? 'prometej_captcha_dialog' : 'prometej_captcha';
 
 $recipients = [
     'hostel.yadirect@yandex.ru',
@@ -69,8 +69,8 @@ if ($consent !== 'yes') {
     respondError(422, 'Подтвердите согласие на обработку данных.', $isAjax);
 }
 
-$expectedCaptcha = strtoupper((string) ($_SESSION['prometej_captcha'] ?? ''));
-unset($_SESSION['prometej_captcha']);
+$expectedCaptcha = strtoupper((string) ($_SESSION[$captchaKey] ?? ''));
+unset($_SESSION[$captchaKey]);
 
 if ($expectedCaptcha === '' || $captcha === '' || $captcha !== $expectedCaptcha) {
     respondError(422, 'Неверно введена CAPTCHA.', $isAjax);

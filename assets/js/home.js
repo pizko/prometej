@@ -71,7 +71,10 @@
         var service = btn.getAttribute("data-service");
         if (title) title.textContent = service ? service + " — заявка" : "Обсудить проект";
         if (source) source.value = service ? "Модальное окно: " + service : "Модальное окно: Главная";
-        if (cap) cap.src = "/captcha.php?t=" + Date.now();
+        if (cap) {
+          $("input[name=captcha]", dlg).value = "";
+          cap.src = cap.dataset.baseSrc + "&t=" + Date.now();
+        }
         dlg.showModal();
         var first = $("input[name=name]", dlg);
         if (first) first.focus();

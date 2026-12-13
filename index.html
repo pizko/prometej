@@ -326,9 +326,10 @@
 <div class="field"><label for="dlg-name">Имя</label><input autocomplete="name" id="dlg-name" name="name" required="" type="text"/></div>
 <div class="field"><label for="dlg-phone">Телефон</label><input autocomplete="tel" id="dlg-phone" inputmode="tel" name="phone" required="" type="tel"/></div>
 <div class="field full">
+<input type="hidden" name="captcha_form" value="dialog"/>
 <label for="dlg-captcha">Код с картинки</label>
 <div class="captcha-box cap">
-<img alt="Код для проверки: пять латинских букв и цифр" class="captcha-image" data-base-src="/captcha.php" height="56" id="request-captcha-image-home" src="/captcha.php" width="180"/>
+<img alt="Код для проверки: пять латинских букв и цифр" class="captcha-image" data-base-src="/captcha.php?form=dialog" height="56" id="request-captcha-image-home" width="180"/>
 <button class="btn btn-ghost btn-sm" data-captcha-refresh="" data-captcha-target="request-captcha-image-home" type="button">Обновить код</button>
 </div>
 <input aria-describedby="dlg-caphelp" autocapitalize="characters" autocomplete="off" id="dlg-captcha" name="captcha" required="" style="margin-top:12px;max-width:260px" type="text"/>
@@ -340,7 +341,7 @@
 </div>
 </dialog>
 <script defer="" src="assets/js/site.js?v=20261213a"></script>
-<script defer="" src="assets/js/home.js?v=20261213c"></script>
+<script defer="" src="assets/js/home.js?v=20261213d"></script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
